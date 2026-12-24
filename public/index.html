@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="吉大空教室"><title>吉大空教室</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js?v=public-2"></script></head><body>
+  <main>
+    <header class="page-header">
+      <div><p class="school">吉林大学</p><h1>空教室</h1></div>
+      <div class="account"><p class="source" id="account-status">正在连接…</p><button id="logout" class="text-button" hidden>退出学校登录</button></div>
+    </header>
+    <section id="login-panel" class="login-panel" aria-labelledby="login-title" hidden>
+<h2 id="login-title">登录吉大教务</h2><p>登录后即可查询。手机独立使用，无需电脑开机。</p>
+<button id="login" class="submit" type="button">微信扫码登录</button>
+<p id="login-message" role="status" aria-live="polite"></p>
+<div id="login-challenge" hidden>
+<img id="login-qr" alt="吉大官方微信登录二维码" width="240" height="240">
+<p class="login-steps">长按保存二维码，在微信「扫一扫」中从相册选择。<br>完成确认后回到此页。</p>
+<div class="login-actions"><a id="auth-link" class="secondary-button" target="_blank" rel="noopener noreferrer">打开官方确认页</a><button id="copy-link" class="secondary-button" type="button">复制登录链接</button></div>
+<p class="hint">如果已在微信中打开本站，可直接打开官方确认页。二维码 3 分钟内有效。</p>
+</div>
+<button id="resume-login" class="secondary-button" type="button" hidden>继续连接教务</button>
+
+<p class="privacy">仅保存加密的登录状态，不收集学校密码。退出后会删除云端登录状态。</p>
+</section><div class="workspace" id="query-workspace" hidden>
+      <section class="query-panel" aria-label="查询条件">
+        <div class="modes" role="group" aria-label="查询方式">
+          <button type="button" data-mode="free" aria-pressed="true">查空闲</button>
+          <button type="button" data-mode="change" aria-pressed="false">查时段变化</button>
+        </div>
+        <form id="query">
+          <fieldset class="scope-section">
+            <legend>查询范围</legend>
+            <div class="field-group">
+              <label class="form-row"><span>校区</span><select name="campus" required disabled><option>加载中</option></select></label>
+              <label class="form-row"><span>教学楼</span><select name="building" disabled><option value="">全部教学楼</option></select></label>
+              <label class="form-row"><span>教室类型</span><select name="type" required disabled><option>加载中</option></select></label>
+            </div>
+          </fieldset>
+          <div class="field-group date-group">
+            <label class="form-row"><span>日期</span><input name="date" type="date" required></label>
+          </div>
+          <fieldset id="earlier" class="period-section" hidden disabled>
+            <legend>时段 01 <span>有占用</span></legend>
+            <div class="range field-group">
+              <label><span>开始节次</span><input name="aStart" type="number" min="1" step="1" value="1" inputmode="numeric" required></label>
+              <span class="range-divider" aria-hidden="true">至</span>
+              <label><span>结束节次</span><input name="aEnd" type="number" min="1" step="1" value="2" inputmode="numeric" required></label>
+            </div>
+          </fieldset>
+          <fieldset class="period-section">
+            <legend id="later-label">空闲节次</legend>
+            <div class="range field-group">
+              <label><span>开始节次</span><input name="bStart" type="number" min="1" step="1" value="2" inputmode="numeric" required></label>
+              <span class="range-divider" aria-hidden="true">至</span>
+              <label><span>结束节次</span><input name="bEnd" type="number" min="1" step="1" value="4" inputmode="numeric" required></label>
+            </div>
+          </fieldset>
+          <p id="explanation" class="hint">所选节次内，全程空闲的教室。</p>
+          <button class="submit" type="submit" disabled><span class="spinner" aria-hidden="true"></span><span>查询教室</span></button>
+          <p id="notice" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="results-panel" aria-label="查询结果">
+        <div id="result-placeholder" class="placeholder">
+          <h2>找一个适合自习的位置</h2>
+          <p>选择日期和节次，查询可用教室。<br>也可以对比两个时段的占用变化。</p>
+        </div>
+        <div id="results" hidden>
+          <div class="result-heading"><h2 id="count" aria-live="polite"></h2><span id="updated"></span></div>
+          <div id="rooms" class="room-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "name": "jlu-classrooms-public",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.6",
+    "qrcode": "1.5.4"
+  }
+}
